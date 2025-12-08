@@ -1,7 +1,4 @@
 import pandas as pd
-import numpy as np
-#Read CSV File
-sales_df = pd.read_csv('data/raw_sales_data.csv')
 
 #cleans the data. uses copilot to generate functions that do the required tasks. altered the copilot to be slightly more effective.
 def load_data(file_path: str):
@@ -20,7 +17,7 @@ def clean_product_names(df):
     df['prodname'] = df['prodname'].str.replace('  ', ' ') 
     return df
 #cleaned the product names. did this to ensure consistency in the product names.
-def clean_product_names(df):
+def clean_category_names(df):
     """Clean product names by stripping whitespace and converting to lowercase."""
     df['category'] = df['category'].str.strip()
     df['category'] = df['category'].str.lower()
@@ -48,8 +45,9 @@ if __name__ == "__main__":
 
     df_raw = load_data(raw_path)
     df_clean = clean_column_names(df_raw)
-    df_clean = handle_missing_values(df_clean)
-    df_clean = remove_invalid_rows(df_clean)
+    df_clean = clean_product_names(df_clean)
+    df_clean = clean_category_names(df_clean)
+    df_clean = clean_prices_and_quantities(df_clean)
     df_clean.to_csv(cleaned_path, index=False)
     print("Cleaning complete. First few rows:")
     print(df_clean.head())
