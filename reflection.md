@@ -1,0 +1,4 @@
+I copied the four prompts for functions in the Canvas page into Copilot. The functions created by Copilot were largely  effective. I used three of the four that it created and didn't have to make significant alterations to them. 
+    The one that I removed was not very effective and I had to replace it with multiple other ones to make the program run
+    better. Specifically, it was the handle missing values function that I did not feel was effective.
+Overall, I think I learned that Copilot is a very viable helper when writing code. It wasn't perfect, but it is very useful if it is guided by a capable human.
