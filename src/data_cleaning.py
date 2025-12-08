@@ -13,20 +13,17 @@ def clean_column_names(df):
     df.columns = [col.strip().lower().replace(' ', '_') for col in df.columns]
     return df
 #added consistent and readable formatting to the column names. did this to make it cleaner.
-def handle_missing_values(df):
-    """Handle missing values by filling numeric columns with their mean and categorical columns with their mode."""
-    for column in df.columns:
-        if df[column].dtype == 'object':
-            mode_val = df[column].mode().iloc[0] if not df[column].mode().empty else ''
-            df[column].fillna(mode_val, inplace=True)
-        else:
-            mean_val = df[column].mean()
-            df[column].fillna(mean_val, inplace=True)
+def clean_product_names(df):
+    """Clean product names by stripping whitespace and converting to lowercase."""
+    df['product_name'] = df['product_name'].str.strip()
+    df['product_name'] = df['product_name'].str.lower()
+    df['product_name'] = df['product_name'].str.replace('  ', ' ') 
+#cleaned the product names. did this to ensure consistency in the product names.
     return df
 #filled in missing values. did this to ensure that the data is complete.
 def remove_invalid_rows(df):
     """Remove rows that have all values missing or are duplicates."""
-    df = df.dropna
+    df = df.dropna()
     df = df.drop_duplicates()
     return df
 #got rid of rows that did not include any data or were duplicates. did this is to ensure that the data is clean and ready for analysis.
